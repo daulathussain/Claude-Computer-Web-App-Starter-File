@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --claude-coral: #DA7756;
+    --claude-coral-dark: #C4623F;
+    --claude-coral-light: #F0C4B4;
+    --claude-cream: #FAF9F7;
+    --claude-warm: #F5F0EB;
+    --claude-border: #E8E0D8;
+    --claude-text: #1A1410;
+    --claude-muted: #7A6E66;
+    --claude-subtle: #B5A99E;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; tab-size: 4; scroll-behavior: smooth; }
+
+  body {
+    @apply antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #FAF9F7;
+    color: #1A1410;
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #D4C8BF; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #BFB0A5; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 text-white text-sm font-semibold rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm;
+    background: linear-gradient(135deg, #DA7756 0%, #C4623F 100%);
+    focus-ring-color: #DA7756;
+    box-shadow: 0 1px 3px rgba(218,119,86,0.3), 0 1px 2px rgba(218,119,86,0.2);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #C4623F 0%, #B55535 100%);
+    box-shadow: 0 4px 12px rgba(218,119,86,0.35);
+    transform: translateY(-1px);
+  }
+  .btn-primary:focus { ring-color: #DA7756; }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-xl border transition-all duration-200 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed;
+    background: white;
+    color: #1A1410;
+    border-color: #E8E0D8;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: #FAF9F7;
+    border-color: #D4C8BF;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-3 py-2 text-sm font-medium rounded-lg transition-all duration-150 focus:outline-none;
+    color: #7A6E66;
+  }
+  .btn-ghost:hover { background: #F0EBE5; color: #1A1410; }
+
+  .input-field {
+    @apply w-full px-3.5 py-2.5 text-sm rounded-xl border transition-all duration-150 focus:outline-none;
+    background: white;
+    border-color: #E8E0D8;
+    color: #1A1410;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .input-field::placeholder { color: #B5A99E; }
+  .input-field:focus {
+    border-color: #DA7756;
+    box-shadow: 0 0 0 3px rgba(218,119,86,0.12);
+  }
+
+  .card {
+    background: white;
+    border: 1px solid #E8E0D8;
+    @apply rounded-2xl;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  .card-hover {
+    @apply card transition-all duration-200;
+  }
+  .card-hover:hover {
+    box-shadow: 0 4px 16px rgba(218,119,86,0.12);
+    transform: translateY(-2px);
+    border-color: #DA7756;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .badge-coral {
+    background: rgba(218,119,86,0.12);
+    color: #C4623F;
+  }
+  .badge-green {
+    background: rgba(34,197,94,0.1);
+    color: #16a34a;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-widest;
+    color: #B5A99E;
+  }
+
+  .typing-dot {
+    @apply w-2 h-2 rounded-full;
+    background: #DA7756;
+    animation: pulseDot 1.4s infinite ease-in-out;
+  }
+  .typing-dot:nth-child(1) { animation-delay: 0s; }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  .gradient-text {
+    @apply text-transparent bg-clip-text;
+    background-image: linear-gradient(135deg, #DA7756 0%, #C4623F 50%, #A84F35 100%);
+  }
+
+  .glow-coral {
+    box-shadow: 0 0 40px rgba(218,119,86,0.15), 0 0 80px rgba(218,119,86,0.08);
+  }
+}
+
+/* Code blocks */
+.prose-code pre {
+  background: #1A1410;
+  border: 1px solid #2D2520;
+  @apply rounded-xl p-4 overflow-x-auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: #E8D8CC;
+}
+.prose-code code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Animations */
+@keyframes pulseDot {
+  0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+  40% { transform: scale(1.2); opacity: 1; }
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.streaming-cursor::after {
+  content: '▋';
+  color: #DA7756;
+  animation: blink-cursor 0.9s infinite;
+}
+
+.animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
+.animate-slide-in-left { animation: slideInLeft 0.25s ease-out forwards; }
+.animate-scale-in { animation: scaleIn 0.2s ease-out forwards; }
+
+.skeleton {
+  background: linear-gradient(90deg, #F0EBE5 25%, #FAF9F7 50%, #F0EBE5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  @apply rounded-lg;
+}
+
+/* Noise texture overlay for hero */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
