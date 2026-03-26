@@ -2,7 +2,7 @@
 
 ![alt text](https://www.daulathussain.com/wp-content/uploads/2026/03/I-Built-an-AI-That-Can-Control-Your-Computer-Through-a-Web-Browser-Claude-Computer-Complete-Full-Stack-Project.jpg)
 
-- [Final Source Code]()
+- [Final Source Code](https://www.theblockchaincoders.com/sourceCode/built-and-deploy-an-ai-that-can-control-your-computer-through-a-web-browser-+-claude-computer-complete-full-stack-project)
 
 #### Setup Video
 
