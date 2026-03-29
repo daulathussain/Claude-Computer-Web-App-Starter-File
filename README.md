@@ -6,7 +6,7 @@
 
 #### Setup Video
 
-- [Final Code Setup video]()
+- [Final Code Setup video](https://youtu.be/1xgQndq8O78?si=MmhQ6cOfjB12JxF7)
 
 ## Project Overview
 
